@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5kwjm3a730lo"]
+
+[ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="1_agfs1"]
+[ext_resource type="Script" uid="uid://d1tio3vdhyg4s" path="res://scripts/character.gd" id="1_rkhd4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("1_agfs1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(15, 25)
+
+[node name="character" type="CharacterBody2D" unique_id=858238940]
+script = ExtResource("1_rkhd4")
+
+[node name="skin" type="Sprite2D" parent="." unique_id=1609496379]
+texture = SubResource("AtlasTexture_bhunq")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=962701151]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_riqys")
