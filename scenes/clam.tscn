@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cr7q3meshlrti"]
+
+[ext_resource type="Script" uid="uid://syf3a6mamc8p" path="res://scripts/interactables/clam.gd" id="1_2ffwd"]
+[ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="1_r2sgo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_riqys"]
+atlas = ExtResource("1_r2sgo")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 20.0
+
+[node name="clam" type="Area2D" unique_id=696869358]
+script = ExtResource("1_2ffwd")
+
+[node name="skin" type="Sprite2D" parent="." unique_id=297296185]
+texture = SubResource("AtlasTexture_riqys")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=1184011580]
+shape = SubResource("CircleShape2D_bhunq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

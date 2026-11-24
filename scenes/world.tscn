@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bxk3dm3gv7c5" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="2_k0juu"]
 [ext_resource type="PackedScene" uid="uid://b5kwjm3a730lo" path="res://scenes/character.tscn" id="3_71j4m"]
+[ext_resource type="Script" uid="uid://klqutsij0vaq" path="res://scripts/camera.gd" id="3_qfnet"]
+[ext_resource type="PackedScene" uid="uid://cr7q3meshlrti" path="res://scenes/clam.tscn" id="4_k0juu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bbkk"]
 texture = ExtResource("2_k0juu")
@@ -32,6 +34,7 @@ tile_set = SubResource("TileSet_i3m7q")
 
 [node name="camera" type="Camera2D" parent="." unique_id=669017351]
 position = Vector2(160, 80)
+script = ExtResource("3_qfnet")
 
 [node name="area_beach" type="Area2D" parent="." unique_id=1535065016]
 position = Vector2(1312, -192)
@@ -39,4 +42,17 @@ position = Vector2(1312, -192)
 [node name="area" type="CollisionShape2D" parent="area_beach" unique_id=1662499997]
 shape = SubResource("RectangleShape2D_bhunq")
 
-[node name="character" parent="." unique_id=858238940 instance=ExtResource("3_71j4m")]
+[node name="player" parent="." unique_id=858238940 instance=ExtResource("3_71j4m")]
+unique_name_in_owner = true
+position = Vector2(145, 68)
+
+[node name="clam" parent="." unique_id=696869358 instance=ExtResource("4_k0juu")]
+position = Vector2(210, 76)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1180022342]
+
+[node name="tex" type="Label" parent="CanvasLayer" unique_id=1917052612]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 8
+text = "banana"
