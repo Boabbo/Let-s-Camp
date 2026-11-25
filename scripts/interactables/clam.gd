@@ -1,11 +1,17 @@
 extends Area2D
 
+var world
 var player
+var base_pos: Vector2
 
 func _ready():
-	player = %player
+	player = get_node("/root/world/player")
+	world = get_node("/root/world")
+
+func _process(_delta):
+	global_position = global_position.lerp(base_pos, .03)
 
 func _on_body_entered(body):
 	if body == player:
-		print("touched~")
+		world.seashell["Number"] -= 1
 		queue_free()

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 60
 @onready var skin = get_node("skin")
+@onready var animator = get_node("animator")
 var world
 var schedule := ""
 var target_position: Vector2
@@ -21,9 +22,12 @@ func _process(delta):
 		velocity = Vector2.ZERO
 	
 	if abs(velocity.x) > 0:
+		animator.play("walking")
 		if velocity.x < 0:
 			skin.flip_h = true
 		if velocity.x > 0:
 			skin.flip_h = false
+	else:
+		animator.play("idle")
 	
 	move_and_slide()
