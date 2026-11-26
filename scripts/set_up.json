@@ -1,0 +1,97 @@
+{
+	"Characters":{
+		"Group 1":{
+			"start_pos": [224, 0],
+			"atlas_pos_y": 0,
+			"Tristan":{
+				"atlas_pos_x": 0
+			},
+			"Arif":{
+				"atlas_pos_x": 1
+				},
+			"Zee En":{
+				"atlas_pos_x": 2
+				},
+			"Kiraka":{
+				"atlas_pos_x": 3
+				},
+		},
+		"Group 2":{
+			"start_pos": [384, 128],
+			"atlas_pos_y": 1,
+			"Lohithya":{
+				"atlas_pos_x": 0
+				},
+			"Huynh Lam":{
+				"atlas_pos_x": 1
+				},
+			"Jayden Tan":{
+				"atlas_pos_x": 2
+				},
+			"Roxxanne":{
+				"atlas_pos_x": 3
+				},
+			"Hui Qi":{
+				"atlas_pos_x": 4
+				},
+		},
+		"Group 3":{
+			"start_pos": [384, 128],
+			"atlas_pos_y": 2,
+			"Jayden Ong":{
+				"atlas_pos_x": 0
+				},
+			"Jia Chen":{
+				"atlas_pos_x": 1
+				},
+			"Wei Xuan":{
+				"atlas_pos_x": 2
+				},
+			"Nicole":{
+				"atlas_pos_x": 3
+				},
+			"Calyse":{
+				"atlas_pos_x": 4
+				},
+		},
+		"Group 4":{
+			"start_pos": [224, 160],
+			"atlas_pos_y": 3,
+			"Cheng Yi":{
+				"atlas_pos_x": 0
+				},
+			"Amberlyn":{
+				"atlas_pos_x": 1
+				},
+			"Rayden":{
+				"atlas_pos_x": 2
+				},
+			"Pretisha":{
+				"atlas_pos_x": 3
+				},
+			"Ivan":{
+				"atlas_pos_x": 4
+				},
+		},
+		"Group 5":{
+			"start_pos": [64, 0, 100, 10],
+			"atlas_pos_y": 4,
+			"Ms":{
+				"Group": 1,
+				"atlas_pos_x": 1
+			},
+			"Abang Bob":{
+				"Group": 2,
+				"atlas_pos_x": 5
+			},
+			"Mr Hasfis":{
+				"Group": 3,
+				"atlas_pos_x": 0
+				},
+			"Pak Abu":{
+				"Group": 4,
+				"atlas_pos_x": 4
+			},
+		}
+	}
+}

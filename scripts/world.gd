@@ -1,7 +1,7 @@
 extends Node2D
 
 signal schedule_change
-@onready var player = %player
+var player
 @onready var tex = $screen/tex
 @onready var walk = $walk
 var timer := {"Seashell": 10.0}
@@ -10,6 +10,35 @@ var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
 func _ready():
 	emit_signal("schedule_change", "breakfast")
 	while seashell["Number"] < seashell["Max"]: instantiate_clam()
+	var character_data = load_data()["Characters"]
+	for group in ["Group 1","Group 2","Group 3","Group 4"]:
+		for person in character_data[group].keys().slice(2):
+			var character = load_data()["Characters"][group][person]
+			var thing = preload("res://scenes/character.tscn").instantiate()
+			thing.global_position = Vector2(
+				randi_range(character_data[group]["start_pos"][0], character_data[group]["start_pos"][0] + 128),
+				randi_range(character_data[group]["start_pos"][1], character_data[group]["start_pos"][1] + 128)
+				)
+			thing.get_node("skin").texture = thing.get_node("skin").texture.duplicate(true)
+			thing.get_node("skin").texture.region.position = Vector2(
+				character["atlas_pos_x"] * 32,
+				character_data[group]["atlas_pos_y"] * 32,
+				)
+			thing.name = person
+			add_child(thing)
+	#player = get_node("/root/world/player")
+
+func load_data():
+	var file_path = "res://scripts/set_up.json"
+	if not FileAccess.file_exists(file_path):
+		return null
+	var file = FileAccess.open(file_path, FileAccess.READ)
+	var json_text = file.get_as_text()
+	file.close()
+	var parsed_data = JSON.parse_string(json_text)
+	if parsed_data == null:
+		return null
+	return parsed_data
 
 func instantiate_clam():
 	var thing = preload("res://scenes/clam.tscn").instantiate()
