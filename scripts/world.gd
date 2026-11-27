@@ -25,8 +25,25 @@ func _ready():
 				character_data[group]["atlas_pos_y"] * 32,
 				)
 			thing.name = person
+			thing.set_script(load("res://scripts/character.gd"))
 			add_child(thing)
-	#player = get_node("/root/world/player")
+			thing.set_process(false)
+			thing.initialise()
+			thing.set_process(true)
+	var characters = []
+	for group in ["Group 1","Group 2","Group 3","Group 4"]:
+		for person in character_data[group].keys().slice(2):
+			characters.append([person, group])
+	var chosen = characters.pick_random()
+	get_node(chosen[0]).name = "player"
+	player = get_node("/root/world/player")
+	player.set_script(load("res://scripts/player.gd"))
+	player.set_process(false)
+	player.initialise()
+	player.set_process(true)
+	player.group = chosen[1]
+	characters = null
+	chosen = null
 
 func load_data():
 	var file_path = "res://scripts/set_up.json"

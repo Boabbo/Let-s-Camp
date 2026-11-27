@@ -4,73 +4,92 @@
 			"start_pos": [224, 0],
 			"atlas_pos_y": 0,
 			"Tristan":{
-				"atlas_pos_x": 0
+				"atlas_pos_x": 0,
+				"house": "white"
 			},
 			"Arif":{
-				"atlas_pos_x": 1
+				"atlas_pos_x": 1,
+				"house": "blue"
 				},
 			"Zee En":{
-				"atlas_pos_x": 2
+				"atlas_pos_x": 2,
+				"house": "white"
 				},
 			"Kiraka":{
-				"atlas_pos_x": 3
+				"atlas_pos_x": 3,
+				"house": "blue"
 				},
 		},
 		"Group 2":{
-			"start_pos": [384, 128],
+			"start_pos": [64, 64],
 			"atlas_pos_y": 1,
 			"Lohithya":{
-				"atlas_pos_x": 0
+				"atlas_pos_x": 0,
+				"house": "yellow"
 				},
 			"Huynh Lam":{
-				"atlas_pos_x": 1
+				"atlas_pos_x": 1,
+				"house": "red"
 				},
 			"Jayden Tan":{
-				"atlas_pos_x": 2
+				"atlas_pos_x": 2,
+				"house": "yellow"
 				},
 			"Roxxanne":{
-				"atlas_pos_x": 3
+				"atlas_pos_x": 3,
+				"house": "blue"
 				},
 			"Hui Qi":{
-				"atlas_pos_x": 4
+				"atlas_pos_x": 4,
+				"house": "yellow"
 				},
 		},
 		"Group 3":{
 			"start_pos": [384, 128],
 			"atlas_pos_y": 2,
 			"Jayden Ong":{
-				"atlas_pos_x": 0
+				"atlas_pos_x": 0,
+				"house": "white"
 				},
 			"Jia Chen":{
-				"atlas_pos_x": 1
+				"atlas_pos_x": 1,
+				"house": "blue"
 				},
 			"Wei Xuan":{
-				"atlas_pos_x": 2
+				"atlas_pos_x": 2,
+				"house": "red"
 				},
 			"Nicole":{
-				"atlas_pos_x": 3
+				"atlas_pos_x": 3,
+				"house": "white"
 				},
 			"Calyse":{
-				"atlas_pos_x": 4
+				"atlas_pos_x": 4,
+				"house": "red"
 				},
 		},
 		"Group 4":{
 			"start_pos": [224, 160],
 			"atlas_pos_y": 3,
 			"Cheng Yi":{
-				"atlas_pos_x": 0
+				"atlas_pos_x": 0,
+				"house": "white"
 				},
 			"Amberlyn":{
-				"atlas_pos_x": 1
+				"atlas_pos_x": 1,
+				"house": "white"
 				},
 			"Rayden":{
-				"atlas_pos_x": 2
+				"atlas_pos_x": 2,
+				"house": "red"
 				},
 			"Pretisha":{
-				"atlas_pos_x": 3
+				"atlas_pos_x": 3,
+				"house": "white"
 				},
 			"Ivan":{
-				"atlas_pos_x": 4
+				"atlas_pos_x": 4,
+				"house": "yellow"
 				},
 		},
 		"Group 5":{
@@ -78,19 +97,23 @@
 			"atlas_pos_y": 4,
 			"Ms":{
 				"Group": 1,
-				"atlas_pos_x": 1
+				"atlas_pos_x": 1,
+				"house": "red"
 			},
 			"Abang Bob":{
 				"Group": 2,
-				"atlas_pos_x": 5
+				"atlas_pos_x": 5,
+				"house": "red"
 			},
 			"Mr Hasfis":{
 				"Group": 3,
-				"atlas_pos_x": 0
+				"atlas_pos_x": 0,
+				"house": "red"
 				},
 			"Pak Abu":{
 				"Group": 4,
-				"atlas_pos_x": 4
+				"atlas_pos_x": 4,
+				"house": "red"
 			},
 		}
 	}

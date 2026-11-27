@@ -66,7 +66,7 @@ theme_override_font_sizes/font_size = 8
 text = "banana"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1515249934]
-position = Vector2(224, 1)
+position = Vector2(64, 64)
 
 [node name="walk" type="TileMapLayer" parent="." unique_id=2088891705]
 z_index = -1
