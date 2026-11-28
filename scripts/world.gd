@@ -4,46 +4,59 @@ signal schedule_change
 var player
 @onready var tex = $screen/tex
 @onready var walk = $walk
+@onready var camera = $camera
 var timer := {"Seashell": 10.0}
 var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
 
 func _ready():
-	emit_signal("schedule_change", "breakfast")
-	while seashell["Number"] < seashell["Max"]: instantiate_clam()
+	instantiate_characters()
+	#region #player instancing
 	var character_data = load_data()["Characters"]
-	for group in ["Group 1","Group 2","Group 3","Group 4"]:
+	player = get_node("Ivan")
+	player.name = "player"
+	player.set_script(load("res://scripts/characters/player.gd"))
+	player.group = "Group 4"
+	player.character_name = "Ivan"
+	var shirt = player.get_node("skin/shirt")
+	shirt.material = shirt.material.duplicate()
+	shirt.material.set_shader_parameter("shirt_colour", Color.html(character_data["Group 4"]["Ivan"]["house"]))
+	player.initialise()
+	player.set_process(true)
+	#endregion
+	camera.player = player
+	camera.global_position = player.global_position + Vector2(0, -100)
+	
+	while seashell["Number"] < seashell["Max"]:instantiate_clam()
+	emit_signal("schedule_change", "free_time")
+	
+func instantiate_characters():
+	var character_data = load_data()["Characters"]
+	for group in character_data:
 		for person in character_data[group].keys().slice(2):
 			var character = load_data()["Characters"][group][person]
 			var thing = preload("res://scenes/character.tscn").instantiate()
 			thing.global_position = Vector2(
-				randi_range(character_data[group]["start_pos"][0], character_data[group]["start_pos"][0] + 128),
-				randi_range(character_data[group]["start_pos"][1], character_data[group]["start_pos"][1] + 128)
+				randi_range(character_data[group]["eating_pos"][0], character_data[group]["eating_pos"][0] + 128),
+				randi_range(character_data[group]["eating_pos"][1], character_data[group]["eating_pos"][1] + 128)
 				)
-			thing.get_node("skin").texture = thing.get_node("skin").texture.duplicate(true)
-			thing.get_node("skin").texture.region.position = Vector2(
+			thing.name = person
+			if character.has("script"):
+				thing.set_script(load(character["script"]))
+			else:
+				thing.set_script(load("res://scripts/characters/npc.gd"))
+			thing.character_name = person
+			thing.group = group
+			add_child(thing)
+			var shirt = thing.get_node("skin/shirt")
+			shirt.material = shirt.material.duplicate()
+			shirt.material.set_shader_parameter("shirt_colour", Color.html(character["house"]))
+			thing.initialise()
+			thing.skin.texture = thing.get_node("skin").texture.duplicate(true)
+			thing.skin.texture.region.position = Vector2(
 				character["atlas_pos_x"] * 32,
 				character_data[group]["atlas_pos_y"] * 32,
 				)
-			thing.name = person
-			thing.set_script(load("res://scripts/character.gd"))
-			add_child(thing)
-			thing.set_process(false)
-			thing.initialise()
 			thing.set_process(true)
-	var characters = []
-	for group in ["Group 1","Group 2","Group 3","Group 4"]:
-		for person in character_data[group].keys().slice(2):
-			characters.append([person, group])
-	var chosen = characters.pick_random()
-	get_node(chosen[0]).name = "player"
-	player = get_node("/root/world/player")
-	player.set_script(load("res://scripts/player.gd"))
-	player.set_process(false)
-	player.initialise()
-	player.set_process(true)
-	player.group = chosen[1]
-	characters = null
-	chosen = null
 
 func load_data():
 	var file_path = "res://scripts/set_up.json"

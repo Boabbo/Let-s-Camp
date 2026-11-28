@@ -1,119 +1,143 @@
 {
 	"Characters":{
 		"Group 1":{
-			"start_pos": [224, 0],
+			"eating_pos": [224, 0],
 			"atlas_pos_y": 0,
 			"Tristan":{
 				"atlas_pos_x": 0,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 0
 			},
 			"Arif":{
 				"atlas_pos_x": 1,
-				"house": "blue"
+				"house": "#0f0be0",
+				"height": 1
 				},
 			"Zee En":{
 				"atlas_pos_x": 2,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 1
 				},
 			"Kiraka":{
 				"atlas_pos_x": 3,
-				"house": "blue"
+				"house": "#0f0be0",
+				"height": 0
 				},
 		},
 		"Group 2":{
-			"start_pos": [64, 64],
+			"eating_pos": [64, 64],
 			"atlas_pos_y": 1,
 			"Lohithya":{
 				"atlas_pos_x": 0,
-				"house": "yellow"
+				"house": "#ffdc2b",
+				"height": 2
 				},
 			"Huynh Lam":{
 				"atlas_pos_x": 1,
-				"house": "red"
+				"house": "#ff1212",
+				"height": 1
 				},
 			"Jayden Tan":{
 				"atlas_pos_x": 2,
-				"house": "yellow"
+				"house": "#ffdc2b",
+				"height": 1,
+				"script": "res://scripts/characters/jayden_tan.gd"
 				},
 			"Roxxanne":{
 				"atlas_pos_x": 3,
-				"house": "blue"
+				"house": "#0f0be0",
+				"height": 1
 				},
 			"Hui Qi":{
 				"atlas_pos_x": 4,
-				"house": "yellow"
+				"house": "#ffdc2b",
+				"height": 1
 				},
 		},
 		"Group 3":{
-			"start_pos": [384, 128],
+			"eating_pos": [384, 128],
 			"atlas_pos_y": 2,
 			"Jayden Ong":{
 				"atlas_pos_x": 0,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 1
 				},
 			"Jia Chen":{
 				"atlas_pos_x": 1,
-				"house": "blue"
+				"house": "#0f0be0",
+				"height": 1
 				},
 			"Wei Xuan":{
 				"atlas_pos_x": 2,
-				"house": "red"
+				"house": "#ff1212",
+				"height": 0
 				},
 			"Nicole":{
 				"atlas_pos_x": 3,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 1
 				},
 			"Calyse":{
 				"atlas_pos_x": 4,
-				"house": "red"
+				"house": "#ff1212",
+				"height": 2
 				},
 		},
 		"Group 4":{
-			"start_pos": [224, 160],
+			"eating_pos": [224, 160],
 			"atlas_pos_y": 3,
 			"Cheng Yi":{
 				"atlas_pos_x": 0,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 2
 				},
 			"Amberlyn":{
 				"atlas_pos_x": 1,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 0
 				},
 			"Rayden":{
 				"atlas_pos_x": 2,
-				"house": "red"
+				"house": "#ff1212",
+				"height": 1
 				},
 			"Pretisha":{
 				"atlas_pos_x": 3,
-				"house": "white"
+				"house": "#f2f2f2",
+				"height": 1
 				},
 			"Ivan":{
 				"atlas_pos_x": 4,
-				"house": "yellow"
+				"house": "#ffdc2b",
+				"height": 1
 				},
 		},
 		"Group 5":{
-			"start_pos": [64, 0, 100, 10],
+			"eating_pos": [416, 0],
 			"atlas_pos_y": 4,
 			"Ms":{
 				"Group": 1,
 				"atlas_pos_x": 1,
-				"house": "red"
+				"house": "#13d430",
+				"height": 1
 			},
 			"Abang Bob":{
 				"Group": 2,
 				"atlas_pos_x": 5,
-				"house": "red"
+				"house": "#13d430",
+				"height": 0
 			},
 			"Mr Hasfis":{
 				"Group": 3,
 				"atlas_pos_x": 0,
-				"house": "red"
+				"house": "#13d430",
+				"height": 1
 				},
 			"Pak Abu":{
 				"Group": 4,
 				"atlas_pos_x": 4,
-				"house": "red"
+				"house": "#13d430",
+				"height": 2
 			},
 		}
 	}

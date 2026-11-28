@@ -1,13 +1,23 @@
 [gd_scene format=3 uid="uid://b5kwjm3a730lo"]
 
 [ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="1_agfs1"]
+[ext_resource type="Shader" uid="uid://bna4n7ei727pk" path="res://scripts/shirt.gdshader" id="2_rkhd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
-size = Vector2(15, 25)
+size = Vector2(15, 4)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
 atlas = ExtResource("1_agfs1")
 region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_agfs1"]
+shader = ExtResource("2_rkhd4")
+shader_parameter/shirt_colour = Color(0, 0, 0, 1)
+shader_parameter/minimum_brightness = 0.4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_riqys"]
+atlas = ExtResource("1_agfs1")
+region = Rect2(192, 32, 32, 16)
 
 [sub_resource type="Animation" id="Animation_rkhd4"]
 length = 0.001
@@ -38,14 +48,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("skin:scale")
+tracks/2/path = NodePath("skin:scale:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
+"update": 1,
+"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_my7n2"]
@@ -68,26 +78,26 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("skin:scale")
+tracks/1/path = NodePath("skin:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 2.75),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1.1), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("skin:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("skin:scale:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.1, 1.0]
 }
 
 [sub_resource type="Animation" id="Animation_lrhn5"]
@@ -128,12 +138,24 @@ _data = {
 [node name="character" type="CharacterBody2D" unique_id=858238940]
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=962701151]
-position = Vector2(-0.5, 2.5)
+position = Vector2(-0.5, 13)
 shape = SubResource("RectangleShape2D_riqys")
 
 [node name="skin" type="Sprite2D" parent="." unique_id=1609496379]
 texture = SubResource("AtlasTexture_bhunq")
 
+[node name="shirt" type="Sprite2D" parent="skin" unique_id=1367683681]
+material = SubResource("ShaderMaterial_agfs1")
+position = Vector2(0, 7)
+texture = SubResource("AtlasTexture_riqys")
+
 [node name="animator" type="AnimationPlayer" parent="." unique_id=1071250576]
 libraries/ = SubResource("AnimationLibrary_my7n2")
 autoplay = &"idle"
+
+[node name="navigator" type="NavigationAgent2D" parent="." unique_id=159107341]
+avoidance_enabled = true
+radius = 8.0
+neighbor_distance = 32.0
+max_neighbors = 8
+max_speed = 60.0

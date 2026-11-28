@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bxk3dm3gv7c5" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="2_k0juu"]
-[ext_resource type="PackedScene" uid="uid://b5kwjm3a730lo" path="res://scenes/character.tscn" id="3_71j4m"]
 [ext_resource type="Script" uid="uid://klqutsij0vaq" path="res://scripts/camera.gd" id="3_qfnet"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bbkk"]
@@ -17,12 +16,15 @@ texture_region_size = Vector2i(32, 32)
 0:6/animation_frame_5/duration = 1.0
 0:6/0 = 0
 0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:6/0/custom_data_0 = true
 1:5/0 = 0
 2:5/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_i3m7q"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "blocked"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_8bbkk")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71j4m"]
@@ -52,11 +54,6 @@ position = Vector2(300, 151)
 zoom = Vector2(0.5, 0.5)
 script = ExtResource("3_qfnet")
 
-[node name="player" parent="." unique_id=858238940 instance=ExtResource("3_71j4m")]
-z_index = 1
-y_sort_enabled = true
-position = Vector2(436, 142)
-
 [node name="screen" type="CanvasLayer" parent="." unique_id=1180022342]
 
 [node name="tex" type="Label" parent="screen" unique_id=1917052612]
@@ -66,7 +63,7 @@ theme_override_font_sizes/font_size = 8
 text = "banana"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1515249934]
-position = Vector2(64, 64)
+position = Vector2(1280, -160)
 
 [node name="walk" type="TileMapLayer" parent="." unique_id=2088891705]
 z_index = -1
