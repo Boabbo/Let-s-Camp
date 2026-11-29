@@ -1,36 +1,33 @@
 extends Node2D
 
-signal schedule_change
+signal schedule_change(schedule)
 var player
-@onready var tex = $screen/tex
-@onready var walk = $walk
-@onready var camera = $camera
+@onready var interact_screen := $screen/interact
+@onready var avatar_image := $screen/interact/avatar_box/avatar_image
+@onready var text_text := $screen/interact/text_text
+@onready var walk := $walk
+@onready var camera := $camera
 var timer := {"Seashell": 10.0}
 var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
+var interacting: Character
+var data: Dictionary
 
 func _ready():
-	instantiate_characters()
-	#region #player instancing
-	var character_data = load_data()["Characters"]
+	data = load_data()["Characters"]
+	instantiate_characters(data)
 	player = get_node("Ivan")
-	player.name = "player"
-	player.set_script(load("res://scripts/characters/player.gd"))
-	player.group = "Group 4"
-	player.character_name = "Ivan"
-	var shirt = player.get_node("skin/shirt")
-	shirt.material = shirt.material.duplicate()
-	shirt.material.set_shader_parameter("shirt_colour", Color.html(character_data["Group 4"]["Ivan"]["house"]))
-	player.initialise()
-	player.set_process(true)
-	#endregion
+	for group in data:
+		for person in data[group].keys().slice(2):
+			if person == "Ivan":
+				continue
+			get_node(person).player = player
 	camera.player = player
 	camera.global_position = player.global_position + Vector2(0, -100)
 	
 	while seashell["Number"] < seashell["Max"]:instantiate_clam()
 	emit_signal("schedule_change", "free_time")
 	
-func instantiate_characters():
-	var character_data = load_data()["Characters"]
+func instantiate_characters(character_data: Dictionary):
 	for group in character_data:
 		for person in character_data[group].keys().slice(2):
 			var character = load_data()["Characters"][group][person]
@@ -40,10 +37,13 @@ func instantiate_characters():
 				randi_range(character_data[group]["eating_pos"][1], character_data[group]["eating_pos"][1] + 128)
 				)
 			thing.name = person
-			if character.has("script"):
-				thing.set_script(load(character["script"]))
-			else:
-				thing.set_script(load("res://scripts/characters/npc.gd"))
+			var temp = ""
+			for i in person.to_lower():
+				if i == " ":
+					temp += "_"
+				else:
+					temp += i
+			thing.set_script(load(str("res://scripts/characters/", temp, ".gd")))
 			thing.character_name = person
 			thing.group = group
 			add_child(thing)
@@ -93,3 +93,7 @@ func _process(delta):
 		if timer["Seashell"] <= 0:
 			timer["Seashell"] = randi_range(seashell["CD"][0], seashell["CD"][1])
 			instantiate_clam()
+	if interacting:
+		interact_screen.show()
+		text_text.text = str(interacting.name, ": ", interacting.affection)
+		avatar_image.texture.region = interacting.skin.texture.region

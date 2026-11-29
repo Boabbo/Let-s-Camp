@@ -12,6 +12,8 @@ var agent: NavigationAgent2D
 var desired_velocity := Vector2.ZERO
 
 var eating_area: Vector2
+var affection: int
+var thoughts: Array
 
 func initialise():
 	super.initialise()
@@ -22,11 +24,11 @@ func initialise():
 	eating_area = Vector2(temp[0], temp[1])
 	agent.velocity_computed.connect(_on_velocity_computed)
 	add_to_group("npc")
+	clickbox.input_event.connect(_on_clickbox_input_event)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	desired_velocity = Vector2.ZERO
 	if path_index < path.size():
-		var next_cell = path[path_index]
 		var next_position = tilemap.to_global(tilemap.map_to_local(path[path_index]))
 		if global_position.distance_to(next_position) < 3.0:
 			path_index += 1
@@ -66,22 +68,13 @@ func _on_velocity_computed(safe_velocity: Vector2):
 	update_animation()
 	move_and_slide()
 
-func _is_tile_occupied(cell: Vector2i):
-	for npc in get_tree().get_nodes_in_group("npc"):
-		if npc == self: continue
-		var npc_cell = tilemap.local_to_map(tilemap.to_local(npc.global_position))
-		if npc_cell == cell:
-			return true
-	return false
+func _process(_delta):
+	if not player:
+		return
+	if global_position.distance_to(player.global_position) > 100:
+		thoughts_text.text = ""
 
-func _process(delta):
-	match schedule:
-		"free_time":
-			if timer > 0: timer -= delta
-			elif timer <= 0:
-				set_target_position(global_position + Vector2(randi_range(-2, 2) * 32, randi_range(-2, 2) * 32))
-				timer = randf_range(3, 8)
-		"breakfast":
-			if executed == false:
-				set_target_position(eating_area + Vector2(randi_range(0, 128), randi_range(0, 128)))
-				executed = true
+func _on_clickbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			world.interacting = self

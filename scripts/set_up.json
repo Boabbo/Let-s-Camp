@@ -41,12 +41,11 @@
 				"atlas_pos_x": 2,
 				"house": "#ffdc2b",
 				"height": 1,
-				"script": "res://scripts/characters/jayden_tan.gd"
 				},
 			"Roxxanne":{
 				"atlas_pos_x": 3,
 				"house": "#0f0be0",
-				"height": 1
+				"height": 1,
 				},
 			"Hui Qi":{
 				"atlas_pos_x": 4,

@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(15, 4)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkhd4"]
+size = Vector2(15, 27)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
 atlas = ExtResource("1_agfs1")
 region = Rect2(0, 32, 32, 32)
@@ -141,6 +144,12 @@ _data = {
 position = Vector2(-0.5, 13)
 shape = SubResource("RectangleShape2D_riqys")
 
+[node name="clickbox" type="Area2D" parent="." unique_id=553222146]
+position = Vector2(-0.5, 1.5)
+
+[node name="hitbox" type="CollisionShape2D" parent="clickbox" unique_id=1138012923]
+shape = SubResource("RectangleShape2D_rkhd4")
+
 [node name="skin" type="Sprite2D" parent="." unique_id=1609496379]
 texture = SubResource("AtlasTexture_bhunq")
 
@@ -159,3 +168,16 @@ radius = 8.0
 neighbor_distance = 32.0
 max_neighbors = 8
 max_speed = 60.0
+
+[node name="thoughts_text" type="Label" parent="." unique_id=1912309166]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = -23.915
+offset_right = 20.0
+offset_bottom = -0.9150009
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 4
+text = "baba"
+horizontal_alignment = 1

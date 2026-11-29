@@ -1,9 +1,13 @@
 extends CharacterBody2D
 class_name Character
 
+var player: Character
+
 var skin: Sprite2D
 var animator: AnimationPlayer
 var shirt: Sprite2D
+var clickbox: Area2D
+var thoughts_text: Label
 var world: Node2D
 
 const SPEED = 60
@@ -21,6 +25,8 @@ func initialise():
 	skin = get_node("skin")
 	animator = get_node("animator")
 	shirt =  get_node("skin/shirt")
+	clickbox = get_node("clickbox")
+	thoughts_text = get_node("thoughts_text")
 
 func schedule_change(new_event: String):
 	schedule = new_event

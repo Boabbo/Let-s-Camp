@@ -27,6 +27,14 @@ custom_data_layer_0/name = "blocked"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_8bbkk")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("2_k0juu")
+region = Rect2(160, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wyf3"]
+atlas = ExtResource("2_k0juu")
+region = Rect2(64, 0, 32, 32)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71j4m"]
 texture = ExtResource("2_k0juu")
 texture_region_size = Vector2i(32, 32)
@@ -56,14 +64,62 @@ script = ExtResource("3_qfnet")
 
 [node name="screen" type="CanvasLayer" parent="." unique_id=1180022342]
 
-[node name="tex" type="Label" parent="screen" unique_id=1917052612]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 8
+[node name="interact" type="Control" parent="screen" unique_id=246165049]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="dialogue_box" type="NinePatchRect" parent="screen/interact" unique_id=1571085343]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_bhunq")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="text_text" type="Label" parent="screen/interact" unique_id=1917052612]
+layout_mode = 1
+offset_left = 37.0
+offset_top = 4.0
+offset_right = 77.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
+theme_override_font_sizes/font_size = 6
 text = "banana"
 
+[node name="avatar_box" type="NinePatchRect" parent="screen/interact" unique_id=150980586]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -288.0
+offset_bottom = 32.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_bhunq")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="avatar_image" type="TextureRect" parent="screen/interact/avatar_box" unique_id=1042180006]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 28.0
+offset_bottom = 28.0
+texture = SubResource("AtlasTexture_4wyf3")
+expand_mode = 1
+
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1515249934]
-position = Vector2(1280, -160)
+position = Vector2(1280, 704)
 
 [node name="walk" type="TileMapLayer" parent="." unique_id=2088891705]
 z_index = -1
