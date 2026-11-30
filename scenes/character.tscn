@@ -158,6 +158,9 @@ material = SubResource("ShaderMaterial_agfs1")
 position = Vector2(0, 7)
 texture = SubResource("AtlasTexture_riqys")
 
+[node name="hand" type="Node2D" parent="skin" unique_id=987260580]
+position = Vector2(2, 10)
+
 [node name="animator" type="AnimationPlayer" parent="." unique_id=1071250576]
 libraries/ = SubResource("AnimationLibrary_my7n2")
 autoplay = &"idle"

@@ -16,12 +16,10 @@ var character_name: String
 var height: int
 
 var schedule := ""
-var target_position: Vector2
 
 func initialise():
 	world = get_parent()
 	world.schedule_change.connect(schedule_change)
-	target_position = global_position
 	skin = get_node("skin")
 	animator = get_node("animator")
 	shirt =  get_node("skin/shirt")
@@ -36,7 +34,7 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func update_animation():
-	if abs(velocity.x) > 0:
+	if abs(velocity.length()) > 0.1:
 		animator.play("walking")
 		if velocity.x < 0:
 			skin.scale.x = -1

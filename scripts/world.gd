@@ -7,7 +7,8 @@ var player
 @onready var text_text := $screen/interact/text_text
 @onready var walk := $walk
 @onready var camera := $camera
-var timer := {"Seashell": 10.0}
+@onready var extras := get_node("extras")
+var timer := {"Seashell": 10.0, "Sand": 0.0}
 var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
 var interacting: Character
 var data: Dictionary
@@ -25,6 +26,13 @@ func _ready():
 	camera.global_position = player.global_position + Vector2(0, -100)
 	
 	while seashell["Number"] < seashell["Max"]:instantiate_clam()
+	
+	var broom_pos = [Vector2(320, -32), Vector2(288, 320)]
+	for i in 2:
+		var thing = preload("res://scenes/broom.tscn").instantiate()
+		thing.global_position = broom_pos[i]
+		add_child(thing)
+	
 	emit_signal("schedule_change", "free_time")
 	
 func instantiate_characters(character_data: Dictionary):
@@ -75,25 +83,31 @@ func instantiate_clam():
 	thing.base_pos = Vector2(randi_range(1216 + 20, 1408 - 20), randi_range(-1152 + 20, 768 - 20))
 	thing.global_position = thing.base_pos + Vector2(240, 0)
 	add_child(thing)
+	thing.skin.texture = thing.skin.texture.duplicate()
+	thing.skin.texture.region.position = Vector2(192 + randi_range(0,3) * 16, 0)
 	seashell["Number"] += 1
-
-func _input(event):
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			walk.clear()
-			player.target_position = get_global_mouse_position()
-			var tile_coords = walk.local_to_map(get_global_mouse_position())
-			walk.set_cell(tile_coords, 0, Vector2i(3, 5))
+	thing.global_rotation = randf_range(-PI, PI)
 
 func _process(delta):
 	for item in timer:
 		if timer[item] >= 0:
 			timer[item] -= delta
 	if seashell["Number"] < seashell["Max"]:
-		if timer["Seashell"] <= 0:
+		if timer["Seashell"] < 0:
 			timer["Seashell"] = randi_range(seashell["CD"][0], seashell["CD"][1])
 			instantiate_clam()
 	if interacting:
 		interact_screen.show()
 		text_text.text = str(interacting.name, ": ", interacting.affection)
 		avatar_image.texture.region = interacting.skin.texture.region
+	else:
+		interact_screen.hide()
+	if timer["Sand"] < 0:
+		fill_area(Rect2i(Vector2i(1, -1),Vector2i(16, 11)), Vector2i(3 ,5), .025)
+		timer["Sand"] = 10
+
+func fill_area(area: Rect2i, cell: Vector2i, proportion := 1.0, tilemap: TileMapLayer= extras):
+	for y in area.size.y:
+		for x in area.size.x:
+			if randf() < proportion:
+				tilemap.set_cell(Vector2i(x, y) + area.position, 1, cell)

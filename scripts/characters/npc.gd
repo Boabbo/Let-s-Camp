@@ -1,6 +1,7 @@
 extends Character
 class_name NPC
 
+var target_position: Vector2
 var timer := -.1
 var executed := true
 
@@ -17,6 +18,7 @@ var thoughts: Array
 
 func initialise():
 	super.initialise()
+	target_position = global_position
 	tilemap = world.get_node("background")
 	agent = get_node("navigator")
 	setup_pathfind()
@@ -73,6 +75,8 @@ func _process(_delta):
 		return
 	if global_position.distance_to(player.global_position) > 100:
 		thoughts_text.text = ""
+		if world.interacting == self:
+			world.interacting = null
 
 func _on_clickbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
 	if event is InputEventMouseButton:
