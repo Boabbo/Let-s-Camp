@@ -7,6 +7,7 @@ var skin: Sprite2D
 var animator: AnimationPlayer
 var shirt: Sprite2D
 var clickbox: Area2D
+var detectbox: Area2D
 var thoughts_text: Label
 var world: Node2D
 
@@ -24,6 +25,7 @@ func initialise():
 	animator = get_node("animator")
 	shirt =  get_node("skin/shirt")
 	clickbox = get_node("clickbox")
+	detectbox = get_node("detectbox")
 	thoughts_text = get_node("thoughts_text")
 
 func schedule_change(new_event: String):
@@ -54,3 +56,8 @@ func load_data():
 	if parsed_data == null:
 		return null
 	return parsed_data
+
+func get_surroundings_bodies() -> Array:
+	var bodies = detectbox.get_overlapping_bodies()
+	bodies.erase(self)
+	return bodies

@@ -101,6 +101,8 @@ _data = {
 }
 
 [node name="clam" type="Area2D" unique_id=696869358]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_o7a3y")
 
 [node name="skin" type="Sprite2D" parent="." unique_id=297296185]

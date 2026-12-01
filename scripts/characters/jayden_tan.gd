@@ -24,5 +24,7 @@ func _on_clickbox_input_event(viewport: Node, event: InputEvent, shape_idx: int)
 	if world.interacting == self:
 		if player.seashell >= 1:
 			player.seashell -= 1
-			affection += 1
+			affection_change(1)
+			if randf() > .8:
+				player.energy += 1
 	super._on_clickbox_input_event(viewport, event, shape_idx)

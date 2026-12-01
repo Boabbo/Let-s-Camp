@@ -1,6 +1,8 @@
 extends Character
 class_name NPC
 
+var particles: CPUParticles2D
+
 var target_position: Vector2
 var timer := -.1
 var executed := true
@@ -13,7 +15,7 @@ var agent: NavigationAgent2D
 var desired_velocity := Vector2.ZERO
 
 var eating_area: Vector2
-var affection: int
+var affection := 0
 var thoughts: Array
 
 func initialise():
@@ -27,6 +29,7 @@ func initialise():
 	agent.velocity_computed.connect(_on_velocity_computed)
 	add_to_group("npc")
 	clickbox.input_event.connect(_on_clickbox_input_event)
+	particles = get_node("particles")
 
 func _physics_process(_delta):
 	desired_velocity = Vector2.ZERO
@@ -82,3 +85,11 @@ func _on_clickbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: in
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			world.interacting = self
+
+func affection_change(value: int):
+	if value == 0: return
+	if affection + value > 100: affection = value
+	if affection + value < 0: affection = 0
+	affection += value
+	if value > 0:
+		particles.emitting = true

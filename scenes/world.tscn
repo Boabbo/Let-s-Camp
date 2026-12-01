@@ -65,7 +65,7 @@ script = ExtResource("3_qfnet")
 
 [node name="screen" type="CanvasLayer" parent="." unique_id=1180022342]
 
-[node name="interact" type="Control" parent="screen" unique_id=246165049]
+[node name="character_interact" type="Control" parent="screen" unique_id=246165049]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,7 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="dialogue_box" type="NinePatchRect" parent="screen/interact" unique_id=1571085343]
+[node name="dialogue_box" type="NinePatchRect" parent="screen/character_interact" unique_id=1571085343]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -87,7 +87,7 @@ patch_margin_top = 6
 patch_margin_right = 6
 patch_margin_bottom = 6
 
-[node name="text_text" type="Label" parent="screen/interact" unique_id=1917052612]
+[node name="text_text" type="Label" parent="screen/character_interact" unique_id=1917052612]
 layout_mode = 1
 offset_left = 37.0
 offset_top = 4.0
@@ -97,7 +97,7 @@ theme_override_colors/font_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
 theme_override_font_sizes/font_size = 6
 text = "banana"
 
-[node name="avatar_box" type="NinePatchRect" parent="screen/interact" unique_id=150980586]
+[node name="avatar_box" type="NinePatchRect" parent="screen/character_interact" unique_id=150980586]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -110,7 +110,7 @@ patch_margin_top = 6
 patch_margin_right = 6
 patch_margin_bottom = 6
 
-[node name="avatar_image" type="TextureRect" parent="screen/interact/avatar_box" unique_id=1042180006]
+[node name="avatar_image" type="TextureRect" parent="screen/character_interact/avatar_box" unique_id=1042180006]
 layout_mode = 1
 offset_left = 4.0
 offset_top = 4.0
@@ -119,20 +119,20 @@ offset_bottom = 28.0
 texture = SubResource("AtlasTexture_4wyf3")
 expand_mode = 1
 
-[node name="interact_button" type="Button" parent="screen/interact" unique_id=1714469041]
-layout_mode = 0
-offset_left = 515.0
-offset_top = 256.0
-offset_right = 598.0
-offset_bottom = 287.0
-text = "Interact"
-
 [node name="screen" type="Control" parent="screen" unique_id=781302605]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 1
+
+[node name="interact_button" type="Button" parent="screen/screen" unique_id=1714469041]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 256.0
+offset_right = 598.0
+offset_bottom = 287.0
+text = "Interact"
 
 [node name="joystick" type="VirtualJoystick" parent="screen/screen" unique_id=715069952]
 layout_mode = 0
@@ -145,6 +145,13 @@ action_left = &"A"
 action_right = &"D"
 action_up = &"W"
 action_down = &"S"
+
+[node name="energy_bar" type="ProgressBar" parent="screen/screen" unique_id=908988175]
+layout_mode = 1
+offset_top = 33.0
+offset_right = 139.0
+offset_bottom = 60.0
+step = 1.0
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1515249934]
 position = Vector2(32, -32)

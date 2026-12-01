@@ -2,12 +2,12 @@ extends Node2D
 
 signal schedule_change(schedule)
 var player
-@onready var interact_screen := $screen/interact
-@onready var avatar_image := $screen/interact/avatar_box/avatar_image
-@onready var text_text := $screen/interact/text_text
-@onready var walk := $walk
+@onready var interact_screen := $screen/character_interact
+@onready var avatar_image := $screen/character_interact/avatar_box/avatar_image
+@onready var text_text := $screen/character_interact/text_text
 @onready var camera := $camera
-@onready var extras := get_node("extras")
+@onready var extras := $extras
+@onready var energy_bar := $screen/screen/energy_bar
 var timer := {"Seashell": 10.0, "Sand": 0.0}
 var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
 var interacting: Character
@@ -105,6 +105,7 @@ func _process(delta):
 	if timer["Sand"] < 0:
 		fill_area(Rect2i(Vector2i(1, -1),Vector2i(16, 11)), Vector2i(3 ,5), .025)
 		timer["Sand"] = 10
+	energy_bar.value = player.energy
 
 func fill_area(area: Rect2i, cell: Vector2i, proportion := 1.0, tilemap: TileMapLayer= extras):
 	for y in area.size.y:

@@ -60,6 +60,13 @@ G={
 
 pointing/emulate_touch_from_mouse=true
 
+[layer_names]
+
+2d_physics/layer_1="Terrain"
+2d_physics/layer_2="Characters"
+2d_physics/layer_3="Objects"
+2d_physics/layer_16="Mouse"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
