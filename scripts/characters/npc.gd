@@ -4,7 +4,7 @@ class_name NPC
 var particles: CPUParticles2D
 
 var target_position: Vector2
-var timer := -.1
+var timer = -.1
 var executed := true
 
 var astar := AStarGrid2D.new()

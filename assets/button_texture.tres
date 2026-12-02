@@ -1,0 +1,18 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://r5c5p5vy2jmk"]
+
+[ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="1_aakgt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
+atlas = ExtResource("1_aakgt")
+region = Rect2(160, 160, 32, 32)
+
+[resource]
+texture = SubResource("AtlasTexture_k0juu")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0

@@ -3,8 +3,8 @@ extends Node2D
 signal schedule_change(schedule)
 var player
 @onready var interact_screen := $screen/character_interact
-@onready var avatar_image := $screen/character_interact/avatar_box/avatar_image
-@onready var text_text := $screen/character_interact/text_text
+@onready var avatar_image := $screen/character_interact/avatar_image
+@onready var text_text := $screen/character_interact/dialogue_text
 @onready var camera := $camera
 @onready var extras := $extras
 @onready var energy_bar := $screen/screen/energy_bar
@@ -98,7 +98,7 @@ func _process(delta):
 			instantiate_clam()
 	if interacting:
 		interact_screen.show()
-		text_text.text = str(interacting.name, ": ", interacting.affection)
+		text_text.text = str(interacting.name, ": ", interacting.affection, "%")
 		avatar_image.texture.region = interacting.skin.texture.region
 	else:
 		interact_screen.hide()

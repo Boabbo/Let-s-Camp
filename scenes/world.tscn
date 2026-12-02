@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bxk3dm3gv7c5" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="2_k0juu"]
 [ext_resource type="Script" uid="uid://klqutsij0vaq" path="res://scripts/camera.gd" id="3_qfnet"]
+[ext_resource type="StyleBox" uid="uid://r5c5p5vy2jmk" path="res://assets/button_texture.tres" id="4_k0juu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bbkk"]
 texture = ExtResource("2_k0juu")
@@ -45,6 +46,35 @@ region = Rect2(160, 160, 32, 32)
 atlas = ExtResource("2_k0juu")
 region = Rect2(64, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_riqys"]
+atlas = ExtResource("2_k0juu")
+region = Rect2(160, 160, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0juu"]
+texture = SubResource("AtlasTexture_riqys")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.802191, 0.8021911, 0.802191, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
+atlas = ExtResource("2_k0juu")
+region = Rect2(160, 160, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_71j4m"]
+texture = SubResource("AtlasTexture_k0juu")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_riqys"]
+
 [node name="world" type="Node2D" unique_id=1762372374]
 y_sort_enabled = true
 script = ExtResource("1_4wyf3")
@@ -78,8 +108,7 @@ mouse_filter = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 32.0
-offset_bottom = 32.0
+offset_bottom = 64.0
 grow_horizontal = 2
 texture = SubResource("AtlasTexture_bhunq")
 patch_margin_left = 6
@@ -87,37 +116,47 @@ patch_margin_top = 6
 patch_margin_right = 6
 patch_margin_bottom = 6
 
-[node name="text_text" type="Label" parent="screen/character_interact" unique_id=1917052612]
+[node name="dialogue_text" type="Label" parent="screen/character_interact" unique_id=1917052612]
 layout_mode = 1
-offset_left = 37.0
-offset_top = 4.0
-offset_right = 77.0
-offset_bottom = 27.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 31.0
 theme_override_colors/font_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
-theme_override_font_sizes/font_size = 6
-text = "banana"
+theme_override_font_sizes/font_size = 14
+text = "name (group)"
 
-[node name="avatar_box" type="NinePatchRect" parent="screen/character_interact" unique_id=150980586]
+[node name="avatar_image" type="TextureRect" parent="screen/character_interact" unique_id=1042180006]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_right = -608.0
+offset_left = 584.0
+offset_top = 8.0
+offset_right = 608.0
 offset_bottom = 32.0
-grow_horizontal = 2
-texture = SubResource("AtlasTexture_bhunq")
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 6
-
-[node name="avatar_image" type="TextureRect" parent="screen/character_interact/avatar_box" unique_id=1042180006]
-layout_mode = 1
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 28.0
-offset_bottom = 28.0
+scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_4wyf3")
 expand_mode = 1
+flip_h = true
+
+[node name="interact" type="Button" parent="screen/character_interact" unique_id=1430862026]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 50.0
+offset_right = 77.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
+theme_override_colors/font_focus_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
+theme_override_colors/font_pressed_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
+theme_override_colors/font_hover_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.59607846, 0.49803922, 0.105882354, 1)
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("4_k0juu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k0juu")
+theme_override_styles/hover = ExtResource("4_k0juu")
+theme_override_styles/hover_pressed = ExtResource("4_k0juu")
+theme_override_styles/focus = ExtResource("4_k0juu")
+text = "dw"
+alignment = 0
+autowrap_trim_flags = 0
 
 [node name="screen" type="Control" parent="screen" unique_id=781302605]
 layout_mode = 3
@@ -125,14 +164,6 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 1
-
-[node name="interact_button" type="Button" parent="screen/screen" unique_id=1714469041]
-layout_mode = 0
-offset_left = 515.0
-offset_top = 256.0
-offset_right = 598.0
-offset_bottom = 287.0
-text = "Interact"
 
 [node name="joystick" type="VirtualJoystick" parent="screen/screen" unique_id=715069952]
 layout_mode = 0
@@ -148,10 +179,17 @@ action_down = &"S"
 
 [node name="energy_bar" type="ProgressBar" parent="screen/screen" unique_id=908988175]
 layout_mode = 1
-offset_top = 33.0
-offset_right = 139.0
-offset_bottom = 60.0
+offset_left = 4.0
+offset_top = 73.0
+offset_right = 316.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 6
+theme_override_styles/background = SubResource("StyleBoxTexture_71j4m")
+theme_override_styles/fill = SubResource("StyleBoxFlat_riqys")
 step = 1.0
+value = 3.0
+show_percentage = false
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1515249934]
 position = Vector2(32, -32)

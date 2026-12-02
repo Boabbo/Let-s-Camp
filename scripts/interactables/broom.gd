@@ -49,4 +49,4 @@ func _process(delta):
 			if not timers.has(character) and character is Character:
 				if randf() > .5:
 					character.affection_change(1)
-				timers[character] = 2.0
+				timers[character] = 5.0

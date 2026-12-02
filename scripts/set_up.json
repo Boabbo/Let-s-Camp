@@ -7,7 +7,7 @@
 				"atlas_pos_x": 0,
 				"house": "#f2f2f2",
 				"height": 0
-			},
+				},
 			"Arif":{
 				"atlas_pos_x": 1,
 				"house": "#0f0be0",
@@ -23,7 +23,7 @@
 				"house": "#0f0be0",
 				"height": 0
 				},
-		},
+			},
 		"Group 2":{
 			"eating_pos": [64, 64],
 			"atlas_pos_y": 1,
@@ -52,7 +52,7 @@
 				"house": "#ffdc2b",
 				"height": 1
 				},
-		},
+			},
 		"Group 3":{
 			"eating_pos": [384, 128],
 			"atlas_pos_y": 2,
@@ -81,7 +81,7 @@
 				"house": "#ff1212",
 				"height": 2
 				},
-		},
+			},
 		"Group 4":{
 			"eating_pos": [224, 160],
 			"atlas_pos_y": 3,
@@ -110,7 +110,7 @@
 				"house": "#ffdc2b",
 				"height": 1
 				},
-		},
+			},
 		"Group 5":{
 			"eating_pos": [416, 0],
 			"atlas_pos_y": 4,
@@ -119,13 +119,13 @@
 				"atlas_pos_x": 1,
 				"house": "#13d430",
 				"height": 1
-			},
+				},
 			"Abang Bob":{
 				"Group": 2,
 				"atlas_pos_x": 5,
 				"house": "#13d430",
 				"height": 0
-			},
+				},
 			"Mr Hasfis":{
 				"Group": 3,
 				"atlas_pos_x": 0,
@@ -137,7 +137,34 @@
 				"atlas_pos_x": 4,
 				"house": "#13d430",
 				"height": 2
-			},
+				},
 		}
+	},
+	"Schedule": {
+		"Day 1": {
+			"8": "travel_time",
+			"10": "hike_time",
+			"14": "briefing_time",
+			"18": "dinner_time",
+			"21": "briefing_time",
+			"23": "sleep_time"
+			},
+		"Day 2": {
+			"6": "ready_time",
+			"9": "breakfast_time",
+			"11": "briefing_time",
+			"12": "hike_time",
+			"14": "lunch_time",
+			"16": "free_time",
+			"18": "dinner_time",
+			"21": "briefing_time",
+			"23": "sleep_time"
+			},
+		"Day 3": {
+			"6": "ready_time",
+			"9": "breakfast_time",
+			"11": "briefing_time",
+			"12": "travel_time"
+			}
 	}
 }
