@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://n6ebk0kgu3pq"]
+
+[ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="1_7s4qf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("1_7s4qf")
+region = Rect2(224, 48, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 8.0
+
+[node name="ball" type="RigidBody2D" unique_id=574051584]
+collision_layer = 4
+collision_mask = 2
+
+[node name="skin" type="Sprite2D" parent="." unique_id=563165966]
+texture = SubResource("AtlasTexture_bhunq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1373437599]
+shape = SubResource("CircleShape2D_bhunq")

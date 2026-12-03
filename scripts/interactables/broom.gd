@@ -50,3 +50,6 @@ func _process(delta):
 				if randf() > .5:
 					character.affection_change(1)
 				timers[character] = 5.0
+	if world.background.get_cell_atlas_coords(coords) != Vector2i(0, 7):
+		taken = false
+		player.interacting = null

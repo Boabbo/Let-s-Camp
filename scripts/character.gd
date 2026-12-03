@@ -11,7 +11,7 @@ var detectbox: Area2D
 var thoughts_text: Label
 var world: Node2D
 
-const SPEED = 60
+const SPEED = 120
 var group: String
 var character_name: String
 var height: int

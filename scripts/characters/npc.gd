@@ -84,7 +84,8 @@ func _process(_delta):
 func _on_clickbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			world.interacting = self
+			if global_position.distance_to(player.global_position) < 100:
+				world.interacting = self
 
 func affection_change(value: int):
 	if value == 0: return

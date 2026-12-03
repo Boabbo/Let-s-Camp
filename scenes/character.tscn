@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ykncoul6ks4g" path="res://assets/character__spritesheet.png" id="1_agfs1"]
 [ext_resource type="Shader" uid="uid://bna4n7ei727pk" path="res://scripts/shirt.gdshader" id="2_rkhd4"]
+[ext_resource type="FontFile" uid="uid://d373by3w6qk5j" path="res://assets/font.ttf" id="3_lrhn5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(15, 4)
@@ -211,8 +212,9 @@ anchor_right = 0.5
 offset_left = -20.0
 offset_top = -23.915
 offset_right = 20.0
-offset_bottom = -0.9150009
+offset_bottom = -19.915
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_lrhn5")
 theme_override_font_sizes/font_size = 4
-text = "baba"
+text = "thoughts"
 horizontal_alignment = 1

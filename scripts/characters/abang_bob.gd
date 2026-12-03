@@ -5,6 +5,8 @@ func _init():
 
 func _process(delta):
 	super._process(delta)
+	if world.interacting == self:
+		world.interact_button.hide()
 	match schedule:
 		"free_time":
 			if timer > 0: timer -= delta

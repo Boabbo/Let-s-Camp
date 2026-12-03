@@ -4,6 +4,10 @@ var seashell := 0
 var energy := 100
 var interacting: Node2D
 
+func initialise():
+	super.initialise()
+	thoughts_text.text = ""
+
 func _physics_process(delta):
 	super._physics_process(delta)
 	var input_dir = Input.get_vector("A", "D", "W", "S")

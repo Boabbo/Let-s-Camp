@@ -2,23 +2,31 @@ extends Node2D
 
 signal schedule_change(schedule)
 var player
-@onready var interact_screen := $screen/character_interact
-@onready var avatar_image := $screen/character_interact/avatar_image
-@onready var text_text := $screen/character_interact/dialogue_text
+@onready var interact_screen := $screen/interact_screen
+@onready var avatar_image := $screen/interact_screen/avatar_image
+@onready var character_text := $screen/interact_screen/character_text
+@onready var interact_text := $screen/interact_screen/interact_text
+@onready var interact_button1 := $screen/interact_screen/interact_button1
+@onready var interact_button2 := $screen/interact_screen/interact_button2
+@onready var gameplay_screen := $screen/gameplay_screen
+@onready var time_text := $screen/gameplay_screen/time_text
+@onready var energy_bar := $screen/gameplay_screen/energy_bar
 @onready var camera := $camera
+@onready var background := $background
 @onready var extras := $extras
-@onready var energy_bar := $screen/screen/energy_bar
-var timer := {"Seashell": 10.0, "Sand": 0.0}
+var timer := {"Seashell": 10.0, "Sand": 0.0, "interact_text": 0.0}
 var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
 var interacting: Character
 var data: Dictionary
+var time = {"day": 2, "hour": 5, "minute": 59, "second": 0}
 
 func _ready():
-	data = load_data()["Characters"]
-	instantiate_characters(data)
+	data = load_data()
+	var dataa = data["Characters"]
+	instantiate_characters(dataa)
 	player = get_node("Ivan")
-	for group in data:
-		for person in data[group].keys().slice(2):
+	for group in dataa:
+		for person in dataa[group].keys().slice(2):
 			if person == "Ivan":
 				continue
 			get_node(person).player = player
@@ -89,26 +97,44 @@ func instantiate_clam():
 	thing.global_rotation = randf_range(-PI, PI)
 
 func _process(delta):
+	time["second"] += delta
+	if time["second"] >= 60:
+		time["minute"] += 1
+		time["second"] -= 60
+	if time["minute"] >= 60:
+		time["hour"] += 1
+		time["minute"] -= 60
 	for item in timer:
 		if timer[item] >= 0:
 			timer[item] -= delta
-	if seashell["Number"] < seashell["Max"]:
-		if timer["Seashell"] < 0:
-			timer["Seashell"] = randi_range(seashell["CD"][0], seashell["CD"][1])
-			instantiate_clam()
+	if seashell["Number"] < seashell["Max"] and timer["Seashell"] < 0:
+		timer["Seashell"] = randi_range(seashell["CD"][0], seashell["CD"][1])
+		instantiate_clam()
 	if interacting:
 		interact_screen.show()
-		text_text.text = str(interacting.name, ": ", interacting.affection, "%")
+		character_text.text = str(interacting.name, ": ", interacting.affection, "%")
 		avatar_image.texture.region = interacting.skin.texture.region
+		gameplay_screen.hide()
 	else:
 		interact_screen.hide()
+		gameplay_screen.show()
+		interact_text.text = ""
 	if timer["Sand"] < 0:
 		fill_area(Rect2i(Vector2i(1, -1),Vector2i(16, 11)), Vector2i(3 ,5), .025)
 		timer["Sand"] = 10
+	if timer["interact_text"] < 0:
+		interact_text.text = ""
 	energy_bar.value = player.energy
+	time_text.text = "%02d:%02d" % [time["hour"], time["minute"]]
 
 func fill_area(area: Rect2i, cell: Vector2i, proportion := 1.0, tilemap: TileMapLayer= extras):
 	for y in area.size.y:
 		for x in area.size.x:
 			if randf() < proportion:
 				tilemap.set_cell(Vector2i(x, y) + area.position, 1, cell)
+
+func _on_interact_button1_pressed():
+	interacting.interact(interact_button1.text)
+	
+func _on_interact_button2_pressed():
+	interacting.interact(interact_button2.text)
