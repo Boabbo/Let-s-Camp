@@ -43,6 +43,7 @@ func _physics_process(_delta):
 func schedule_change(new_event: String):
 	super.schedule_change(new_event)
 	executed = false
+	set_target_position(global_position)
 
 func set_target_position(new_position: Vector2):
 	target_position = new_position

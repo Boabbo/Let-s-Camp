@@ -28,6 +28,15 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+fishermen=""
+volleyball_players=""
+"Group 1"=""
+"Group 2"=""
+"Group 4"=""
+"Group 3"=""
+
 [input]
 
 W={

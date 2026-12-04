@@ -15,10 +15,10 @@ var player
 @onready var background := $background
 @onready var extras := $extras
 var timer := {"Seashell": 10.0, "Sand": 0.0, "interact_text": 0.0}
-var seashell := {"Max": 10, "Number": 0, "CD": [5, 10]}
+var seashell := {"Max": 50, "Number": 0, "CD": [5, 10]}
 var interacting: Character
 var data: Dictionary
-var time = {"day": 2, "hour": 5, "minute": 59, "second": 0}
+var time = {"day": 2, "hour": 5, "minute": 55, "second": 0}
 
 func _ready():
 	data = load_data()
@@ -63,6 +63,9 @@ func instantiate_characters(character_data: Dictionary):
 			thing.character_name = person
 			thing.group = group
 			add_child(thing)
+			if character.has("groups"):
+				for groupp in character["groups"]:
+					thing.add_to_group(groupp)
 			var shirt = thing.get_node("skin/shirt")
 			shirt.material = shirt.material.duplicate()
 			shirt.material.set_shader_parameter("shirt_colour", Color.html(character["house"]))
@@ -88,7 +91,7 @@ func load_data():
 
 func instantiate_clam():
 	var thing = preload("res://scenes/clam.tscn").instantiate()
-	thing.base_pos = Vector2(randi_range(1216 + 20, 1408 - 20), randi_range(-1152 + 20, 768 - 20))
+	thing.base_pos = Vector2(randi_range(1216 + 20, 1408 - 20), randi_range(-2784 + 20, 3680 - 20))
 	thing.global_position = thing.base_pos + Vector2(240, 0)
 	add_child(thing)
 	thing.skin.texture = thing.skin.texture.duplicate()
@@ -97,13 +100,14 @@ func instantiate_clam():
 	thing.global_rotation = randf_range(-PI, PI)
 
 func _process(delta):
-	time["second"] += delta
+	time["second"] += delta #* 60
 	if time["second"] >= 60:
 		time["minute"] += 1
 		time["second"] -= 60
 	if time["minute"] >= 60:
 		time["hour"] += 1
 		time["minute"] -= 60
+		check_schedule()
 	for item in timer:
 		if timer[item] >= 0:
 			timer[item] -= delta
@@ -119,13 +123,18 @@ func _process(delta):
 		interact_screen.hide()
 		gameplay_screen.show()
 		interact_text.text = ""
-	if timer["Sand"] < 0:
-		fill_area(Rect2i(Vector2i(1, -1),Vector2i(16, 11)), Vector2i(3 ,5), .025)
-		timer["Sand"] = 10
 	if timer["interact_text"] < 0:
 		interact_text.text = ""
 	energy_bar.value = player.energy
 	time_text.text = "%02d:%02d" % [time["hour"], time["minute"]]
+
+func check_schedule():
+	var day_key = str("Day ", time["day"]) 
+	var schedule = data["Schedule"]
+	if not schedule.has(day_key): return
+	if schedule[day_key].has(str(time["hour"])):
+		emit_signal("schedule_change", schedule[day_key][str(time["hour"])])
+		print(schedule[day_key][str(time["hour"])])
 
 func fill_area(area: Rect2i, cell: Vector2i, proportion := 1.0, tilemap: TileMapLayer= extras):
 	for y in area.size.y:
@@ -135,6 +144,6 @@ func fill_area(area: Rect2i, cell: Vector2i, proportion := 1.0, tilemap: TileMap
 
 func _on_interact_button1_pressed():
 	interacting.interact(interact_button1.text)
-	
+
 func _on_interact_button2_pressed():
 	interacting.interact(interact_button2.text)
