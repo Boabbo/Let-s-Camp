@@ -15,10 +15,9 @@ var player
 @onready var background := $background
 @onready var extras := $extras
 var timer := {"Seashell": 10.0, "Sand": 0.0, "interact_text": 0.0}
-var seashell := {"Max": 50, "Number": 0, "CD": [5, 10]}
 var interacting: Character
 var data: Dictionary
-var time = {"day": 2, "hour": 5, "minute": 55, "second": 0}
+var time = {"day": 2, "hour": 8, "minute": 59, "second": 55}
 
 func _ready():
 	data = load_data()
@@ -32,17 +31,9 @@ func _ready():
 			get_node(person).player = player
 	camera.player = player
 	camera.global_position = player.global_position + Vector2(0, -100)
-	
-	while seashell["Number"] < seashell["Max"]:instantiate_clam()
-	
-	var broom_pos = [Vector2(320, -32), Vector2(288, 320)]
-	for i in 2:
-		var thing = preload("res://scenes/broom.tscn").instantiate()
-		thing.global_position = broom_pos[i]
-		add_child(thing)
-	
+	extras.activate()
 	emit_signal("schedule_change", "free_time")
-	
+
 func instantiate_characters(character_data: Dictionary):
 	for group in character_data:
 		for person in character_data[group].keys().slice(2):
@@ -66,6 +57,7 @@ func instantiate_characters(character_data: Dictionary):
 			if character.has("groups"):
 				for groupp in character["groups"]:
 					thing.add_to_group(groupp)
+			thing.add_to_group(group)
 			var shirt = thing.get_node("skin/shirt")
 			shirt.material = shirt.material.duplicate()
 			shirt.material.set_shader_parameter("shirt_colour", Color.html(character["house"]))
@@ -89,16 +81,6 @@ func load_data():
 		return null
 	return parsed_data
 
-func instantiate_clam():
-	var thing = preload("res://scenes/clam.tscn").instantiate()
-	thing.base_pos = Vector2(randi_range(1216 + 20, 1408 - 20), randi_range(-2784 + 20, 3680 - 20))
-	thing.global_position = thing.base_pos + Vector2(240, 0)
-	add_child(thing)
-	thing.skin.texture = thing.skin.texture.duplicate()
-	thing.skin.texture.region.position = Vector2(192 + randi_range(0,3) * 16, 0)
-	seashell["Number"] += 1
-	thing.global_rotation = randf_range(-PI, PI)
-
 func _process(delta):
 	time["second"] += delta #* 60
 	if time["second"] >= 60:
@@ -111,9 +93,6 @@ func _process(delta):
 	for item in timer:
 		if timer[item] >= 0:
 			timer[item] -= delta
-	if seashell["Number"] < seashell["Max"] and timer["Seashell"] < 0:
-		timer["Seashell"] = randi_range(seashell["CD"][0], seashell["CD"][1])
-		instantiate_clam()
 	if interacting:
 		interact_screen.show()
 		character_text.text = str(interacting.name, ": ", interacting.affection, "%")
@@ -128,13 +107,16 @@ func _process(delta):
 	energy_bar.value = player.energy
 	time_text.text = "%02d:%02d" % [time["hour"], time["minute"]]
 
+func _input(event):
+	if Input.is_action_just_pressed("G"):
+		time["minute"] += 1
+
 func check_schedule():
 	var day_key = str("Day ", time["day"]) 
 	var schedule = data["Schedule"]
 	if not schedule.has(day_key): return
 	if schedule[day_key].has(str(time["hour"])):
 		emit_signal("schedule_change", schedule[day_key][str(time["hour"])])
-		print(schedule[day_key][str(time["hour"])])
 
 func fill_area(area: Rect2i, cell: Vector2i, proportion := 1.0, tilemap: TileMapLayer= extras):
 	for y in area.size.y:

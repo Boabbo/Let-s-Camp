@@ -15,7 +15,7 @@ func _process(_delta):
 
 func _on_body_entered(body):
 	if body == player:
-		world.seashell["Number"] -= 1
+		world.extras.seashell["Number"] -= 1
 		player.seashell += 1
 		player.energy += 1
 		queue_free()

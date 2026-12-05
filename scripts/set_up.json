@@ -151,24 +151,24 @@
 			"8": "travel_time",
 			"10": "hike_time",
 			"14": "briefing_time",
-			"18": "dinner_time",
+			"18": "food_time",
 			"21": "briefing_time",
 			"23": "sleep_time"
 			},
 		"Day 2": {
 			"6": "ready_time",
-			"9": "breakfast_time",
+			"9": "food_time",
 			"11": "briefing_time",
 			"12": "hike_time",
-			"14": "lunch_time",
+			"14": "food_time",
 			"16": "free_time",
-			"18": "dinner_time",
+			"18": "food_time",
 			"21": "briefing_time",
 			"23": "sleep_time"
 			},
 		"Day 3": {
 			"6": "ready_time",
-			"9": "breakfast_time",
+			"9": "food_time",
 			"11": "briefing_time",
 			"12": "travel_time"
 			}

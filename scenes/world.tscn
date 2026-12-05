@@ -257,7 +257,7 @@ theme_override_font_sizes/font_size = 8
 text = "ENERGY"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1515249934]
-position = Vector2(448, -315)
+position = Vector2(112, 440)
 
 [connection signal="pressed" from="screen/interact_screen/interact_button1" to="." method="_on_interact_button1_pressed"]
 [connection signal="pressed" from="screen/interact_screen/interact_button2" to="." method="_on_interact_button2_pressed"]

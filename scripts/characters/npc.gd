@@ -17,6 +17,9 @@ var desired_velocity := Vector2.ZERO
 var eating_area: Vector2
 var affection := 0
 var thoughts: Array
+var food_phase := "meeting"
+var cook_job := ""
+const cleaning_area = [Vector2i(48, -680), Vector2i(48, -248), Vector2i(80, 440), Vector2i(112, 440), Vector2i(144, 440)]
 
 func initialise():
 	super.initialise()
@@ -81,6 +84,8 @@ func _process(_delta):
 		thoughts_text.text = ""
 		if world.interacting == self:
 			world.interacting = null
+	if global_position != target_position:
+		set_target_position(target_position)
 
 func _on_clickbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
 	if event is InputEventMouseButton:
@@ -95,3 +100,15 @@ func affection_change(value: int):
 	affection += value
 	if value > 0:
 		particles.emitting = true
+
+func load_data():
+	var file_path = "res://scripts/set_up.json"
+	if not FileAccess.file_exists(file_path):
+		return null
+	var file = FileAccess.open(file_path, FileAccess.READ)
+	var json_text = file.get_as_text()
+	file.close()
+	var parsed_data = JSON.parse_string(json_text)
+	if parsed_data == null:
+		return null
+	return parsed_data

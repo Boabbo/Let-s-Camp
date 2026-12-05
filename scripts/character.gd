@@ -15,6 +15,7 @@ const SPEED = 120
 var group: String
 var character_name: String
 var height: int
+var doing_something := false
 
 var schedule := ""
 
@@ -36,6 +37,7 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func update_animation():
+	if doing_something: return
 	if abs(velocity.length()) > 0.1:
 		animator.play("walking")
 		if velocity.x < 0:

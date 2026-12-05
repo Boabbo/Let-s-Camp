@@ -20,22 +20,41 @@ func _process(delta):
 			world.interact_button2.show()
 		elif player.seashell < 1:
 			world.interact_button2.hide()
+		world.interact_text.text = str("schedule: ", schedule, "food_phase: ", food_phase, " | distance: ",global_position.distance_to(target_position))
 	match schedule:
 		"free_time":
 			if executed == false:
+				executed = true
 				await get_tree().create_timer(randf_range(0, 2)).timeout
 				if not fishing_spot:
 					get_tree().call_group("fishermen", "fishermen_assemble", Vector2i(1280, randi_range(-1312, 3040)))
+				set_target_position(fishing_spot + Vector2i(0, randi_range(-3, 3) * 32))
 			fishing_spot = null
-			executed = true
-		"breakfast":
+		"food_time":
 			if executed == false:
-				set_target_position(eating_area + Vector2(randi_range(0, 128), randi_range(0, 128)))
+				food_phase = "meeting"
 				executed = true
+			match food_phase:
+				"meeting":
+					set_target_position(eating_area + Vector2(randi_range(0, 128), randi_range(0, 128)))
+					if global_position.distance_to(eating_area + Vector2(64, 64)) < 60:
+						food_phase = "wait"
+				"wait":
+					for character in get_tree().get_nodes_in_group(group):
+						if character.food_phase == "wait": food_phase = "cook"
+				"cook":
+					pass
+				"eat":
+					pass
+				"clean":
+					pass
+				"finish":
+					food_phase = ""
+					executed = false
+					schedule = "free_time"
 
 func fishermen_assemble(place: Vector2i):
 	fishing_spot = place
-	set_target_position(place + Vector2i(0, randi_range(-3, 3) * 32))
 
 func interact(event: String):
 	if world.interacting != self:

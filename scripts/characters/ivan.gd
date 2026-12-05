@@ -6,6 +6,7 @@ var interacting: Node2D
 
 func initialise():
 	super.initialise()
+	remove_from_group("Group 4")
 	thoughts_text.text = ""
 
 func _physics_process(delta):
